@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'none'">
+<title>PairRate: annotate AI answers</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+  <h1>PairRate</h1>
+  <label class="button">Open file
+    <input id="file" type="file" accept=".jsonl,.json,.csv">
+  </label>
+  <button id="sample">Load sample</button>
+  <span class="spacer"></span>
+  <span id="progress" aria-live="polite"></span>
+  <button id="export" disabled>Export JSONL</button>
+</header>
+<p id="message" role="alert" hidden></p>
+<main>
+  <p id="empty">Open a JSONL, JSON or CSV file with a <code>prompt</code> and a <code>response</code>,<br>
+  or <code>response_a</code> and <code>response_b</code> to compare two answers.<br>
+  Your data stays in this browser. Nothing is uploaded.</p>
+  <div id="task" hidden>
+    <nav>
+      <button id="previous">← Previous</button>
+      <span id="position"></span>
+      <button id="next">Next →</button>
+      <button id="unfinished">Next unfinished</button>
+    </nav>
+    <section><h2>Prompt</h2><div id="prompt" class="text" dir="auto"></div></section>
+    <div id="responses"></div>
+    <fieldset id="preference"><legend>Which is better? (keys 1–5)</legend></fieldset>
+    <label class="comment">Comment
+      <textarea id="comment" rows="3" dir="auto"></textarea>
+    </label>
+  </div>
+</main>
+<script src="core.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
